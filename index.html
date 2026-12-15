@@ -5,18 +5,25 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Кафе «Синяя чашка» — завтраки и доставка</title>
 <meta name="description" content="Завтраки до 12:00, обеды и доставка за 40 минут. Меню, цены, адрес и телефон.">
+<meta name="theme-color" content="#14213d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2314213d'/%3E%3Cpath d='M8 12h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6zM21 14h2a2.5 2.5 0 0 1 0 5h-2' fill='none' stroke='%23f5c842' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --ink:#14213d; --paper:#f4f7fb; --butter:#f5c842; --tomato:#e4572e; --mist:#dfe7f2;
+  --ink:#14213d; --paper:#f4f7fb; --butter:#f5c842; --tomato:#c8431d; --shadow-soft:0 10px 24px -10px rgba(0,0,0,.25); --mist:#dfe7f2;
   --display:"Unbounded","Arial Black",sans-serif; --body:"Onest",system-ui,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.55;font-size:17px}
 a{color:inherit}
+::selection{background:var(--butter);color:var(--ink)}
+h1,h2,h3{text-wrap:balance}
+.row span:last-child{font-variant-numeric:tabular-nums}
+.skip{position:absolute;left:12px;top:-60px;z-index:10;background:var(--butter);color:var(--ink);padding:10px 16px;border-radius:999px;font-weight:600;text-decoration:none}
+.skip:focus{top:12px}
 :focus-visible{outline:3px solid var(--tomato);outline-offset:3px}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
 
@@ -36,23 +43,23 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(32px,5.2vw,58px);l
 .btn.ghost{background:transparent;color:var(--paper);box-shadow:inset 0 0 0 2px #4a5a80}
 .btn.ghost:hover{background:#1d2e52}
 
-.board{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px 24px;transform:rotate(1.5deg);box-shadow:0 0 0 6px var(--butter)}
-.board h2{font-family:var(--display);font-size:18px;margin-bottom:14px}
+.board{background:var(--paper);color:var(--ink);border-radius:20px;padding:26px 24px;border:4px solid var(--butter);transform:rotate(1.5deg)}
+.board h2{font-family:var(--display);font-size:22px;margin-bottom:14px}
 .row{display:flex;align-items:baseline;gap:8px;padding:6px 0}
 .row i{flex:1;border-bottom:2px dotted #9aa8c4;transform:translateY(-4px)}
 .row b{font-weight:600}
 .row span:last-child{font-weight:600;white-space:nowrap}
-.note{margin-top:12px;font-size:14px;color:#51618a}
+.note{margin-top:12px;font-size:14px;color:#46557c}
 
 section{padding:64px 0 0}
-h2.title{font-family:var(--display);font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin-bottom:28px}
+h2.title{font-family:var(--display);font-size:clamp(24px,3.4vw,34px);letter-spacing:-.01em;margin-bottom:24px;scroll-margin-top:24px}
+section{scroll-margin-top:16px}
 .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:36px}
-.cols h3{font-family:var(--display);font-size:16px;margin-bottom:10px;padding-bottom:10px;border-bottom:3px solid var(--butter)}
-.cols small{display:block;color:#51618a;font-size:14px}
+.cols h3{font-family:var(--display);font-size:22px;margin-bottom:10px;padding-bottom:10px;border-bottom:3px solid var(--butter)}
 
 .deliver{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 .card{background:var(--mist);border-radius:20px;padding:28px}
-.card h3{font-family:var(--display);font-size:18px;margin-bottom:12px}
+.card h3{font-family:var(--display);font-size:22px;margin-bottom:12px}
 .card ul{padding-left:18px}
 .card li{margin:6px 0}
 .big{font-family:var(--display);font-size:38px;line-height:1}
@@ -60,13 +67,14 @@ h2.title{font-family:var(--display);font-size:clamp(24px,3.4vw,34px);letter-spac
 footer{margin-top:72px;background:var(--ink);color:var(--paper);padding:40px 0 90px}
 footer .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
 footer h4{font-family:var(--display);font-size:14px;margin-bottom:8px;color:var(--butter)}
-footer a{text-decoration:none;font-weight:600}
-.fine{grid-column:1/-1;color:#8d9bbd;font-size:14px}
+footer a{font-weight:600;text-decoration:underline;text-decoration-color:var(--butter);text-underline-offset:4px;text-decoration-thickness:2px}
+footer a:hover{color:var(--butter)}
+.fine{grid-column:1/-1;color:#a6b2d0;font-size:14px}
 
-.call{position:fixed;left:16px;right:16px;bottom:16px;display:none;text-align:center;box-shadow:0 8px 24px rgba(20,33,61,.35);background:var(--tomato);color:#fff}
+.call{position:fixed;left:16px;right:16px;bottom:16px;display:none;text-align:center;background:var(--tomato);color:#fff}
 
 /* ---- 3D и анимации ---- */
-.hero{position:relative;overflow:hidden}
+.hero{position:relative;overflow:hidden;padding-top:8px}
 .hero .wrap{position:relative;z-index:1}
 .hero-grid{perspective:1000px}
 
@@ -74,9 +82,9 @@ footer a{text-decoration:none;font-weight:600}
 .o1{width:150px;height:150px;right:6%;top:14%;background:radial-gradient(circle at 30% 28%,#ffe58a,var(--butter) 45%,#a97f0c)}
 .o2{width:90px;height:90px;left:44%;bottom:8%;background:radial-gradient(circle at 30% 28%,#ff9a77,var(--tomato) 50%,#8f2a0e);animation-delay:-2s}
 .o3{width:220px;height:220px;left:-60px;top:46%;background:radial-gradient(circle at 30% 28%,#4a6aa8,#233a6b 50%,#0b1530);animation-delay:-4s}
-@keyframes float{from{transform:translateY(-14px)}to{transform:translateY(14px)}}
+@keyframes float{from{transform:translateY(-8px)}to{transform:translateY(8px)}}
 
-.board{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(1.5deg);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1);box-shadow:0 0 0 6px var(--butter),10px 14px 0 6px #b98f14,0 36px 50px rgba(0,0,0,.45)}
+.board{transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) rotate(1.5deg);transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 50px -12px rgba(0,0,0,.5)}
 
 .hero h1,.hero .lead,.hero .btns{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
 .hero .lead{animation-delay:.12s}
@@ -84,18 +92,18 @@ footer a{text-decoration:none;font-weight:600}
 .board{animation:rise .9s cubic-bezier(.2,.7,.2,1) .3s backwards}
 @keyframes rise{from{opacity:0;transform:translateY(34px) rotateX(-18deg)}}
 
-.btn{box-shadow:0 5px 0 #b98f14;transition:transform .12s,box-shadow .12s,background .2s}
-.btn:hover{transform:translateY(-2px);box-shadow:0 7px 0 #b98f14}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #b98f14}
-.btn.ghost{box-shadow:inset 0 0 0 2px #4a5a80,0 5px 0 #0b1530}
-.btn.ghost:hover{box-shadow:inset 0 0 0 2px #4a5a80,0 7px 0 #0b1530}
-.btn.ghost:active{box-shadow:inset 0 0 0 2px #4a5a80,0 1px 0 #0b1530}
-.btn.call{box-shadow:0 5px 0 #a73a18,0 12px 24px rgba(20,33,61,.35)}
-.btn.call:active{box-shadow:0 1px 0 #a73a18,0 6px 12px rgba(20,33,61,.35)}
+.btn{box-shadow:0 8px 18px -8px rgba(0,0,0,.45);transition:transform .15s cubic-bezier(.2,.7,.2,1),box-shadow .15s,background .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 12px 22px -8px rgba(0,0,0,.5)}
+.btn:active{transform:translateY(1px);box-shadow:0 3px 8px -4px rgba(0,0,0,.5)}
+.btn.ghost{box-shadow:inset 0 0 0 2px #6f80a8}
+.btn.ghost:hover{box-shadow:inset 0 0 0 2px #9db0d8}
+.btn.ghost:active{box-shadow:inset 0 0 0 2px #9db0d8}
+.btn.call{box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.btn.call:hover{background:#b23a17}
+.btn.call:active{box-shadow:0 4px 12px rgba(0,0,0,.4)}
 
-.cols>div{background:#fff;border-radius:20px;padding:22px;box-shadow:0 6px 0 #c3cfe3;transition:transform .25s,box-shadow .25s}
-.cols>div:hover,.card:hover{transform:perspective(800px) rotateX(4deg) rotateY(-4deg) translateY(-6px);box-shadow:0 14px 0 #b9c6dc,0 28px 30px rgba(20,33,61,.18)}
-.card{box-shadow:0 6px 0 #b9c6dc;transition:transform .25s,box-shadow .25s}
+.cols>div{background:#fff;border-radius:20px;padding:22px;box-shadow:var(--shadow-soft)}
+.card{box-shadow:var(--shadow-soft)}
 
 .rv{opacity:0;transform:perspective(800px) translateY(28px) rotateX(12deg);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
@@ -107,7 +115,9 @@ footer a{text-decoration:none;font-weight:600}
 
 @media (max-width:760px){
   .hero-grid,.deliver,.cols,footer .wrap{grid-template-columns:1fr}
-  nav{display:none}
+  nav{display:flex;gap:16px}
+  nav a{margin-left:0;font-size:14px}
+  .logo{font-size:16px}
   .board{transform:none}
   .call{display:block}
 }
@@ -118,7 +128,6 @@ nav a{background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repe
 nav a:hover{background-size:100% 2px;text-decoration:none}
 .row{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
 .cols .row:hover{transform:translateX(6px)}
-@keyframes sway{from{transform:rotateY(-5deg) rotateX(2deg) rotate(1.5deg)}to{transform:rotateY(5deg) rotateX(-2deg) rotate(1.5deg)}}
 
 /* ---- большие экраны ---- */
 @media (min-width:1400px){
@@ -158,16 +167,10 @@ nav a:hover{background-size:100% 2px;text-decoration:none}
   .row{font-size:15px}
 }
 
-/* ---- сенсорные экраны: без hover, доска слегка покачивается сама ---- */
-@media (hover:none){
-  .cols>div:hover{transform:none;box-shadow:0 6px 0 #c3cfe3}
-  .card:hover{transform:none;box-shadow:0 6px 0 #b9c6dc}
-  .cols .row:hover{transform:none}
-  .board{animation:rise .9s cubic-bezier(.2,.7,.2,1) .3s backwards,sway 7s ease-in-out 1.3s infinite alternate}
-}
 </style>
 </head>
 <body>
+<a class="skip" href="#menu">К меню</a>
 
 <div class="hero">
   <i class="orb o1" style="--d:60" aria-hidden="true"></i>
@@ -175,8 +178,8 @@ nav a:hover{background-size:100% 2px;text-decoration:none}
   <i class="orb o3" style="--d:90" aria-hidden="true"></i>
   <div class="wrap">
     <header>
-      <a class="logo" href="#">Синяя чашка</a>
-      <nav><a href="#menu">Меню</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
+      <a class="logo" href="#" aria-label="Синяя чашка — наверх">Синяя чашка</a>
+      <nav aria-label="Разделы"><a href="#menu">Меню</a><a href="#delivery">Доставка</a><a href="#contacts">Контакты</a></nav>
     </header>
     <div class="hero-grid">
       <div>
@@ -199,7 +202,7 @@ nav a:hover{background-size:100% 2px;text-decoration:none}
   </div>
 </div>
 
-<main class="wrap">
+<main class="wrap" id="main">
   <section id="menu">
     <h2 class="title">Меню</h2>
     <div class="cols">
@@ -240,7 +243,7 @@ nav a:hover{background-size:100% 2px;text-decoration:none}
         <ul>
           <li>Доставка с 9:00 до 21:00</li>
           <li>Бесплатно от 800 ₽</li>
-          <li>Меньше суммы заказа: 100 ₽</li>
+          <li>Заказ до 800 ₽: доставка 100 ₽</li>
           <li>Оплата картой или наличными</li>
         </ul>
       </div>
